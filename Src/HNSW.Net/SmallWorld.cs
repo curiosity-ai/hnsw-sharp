@@ -203,9 +203,7 @@ namespace HNSW.Net
 
         private void WriteGraph(IBufferWriter<byte> writer)
         {
-            var messagePackWriter = new MessagePackWriter(writer);
-            messagePackWriter.Write(SERIALIZATION_HEADER_V2);
-            messagePackWriter.Flush();
+            MessagePackSerializer.Serialize(writer, SERIALIZATION_HEADER_V2);
 
             //Length-prefixed so the reader never has to rewind the stream - see PooledStreamBufferReader.ReadMessagePackBlock
             var parameters = new ArrayBufferWriter<byte>(256);

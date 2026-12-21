@@ -3235,29 +3235,29 @@ namespace MessagePackCompat
         }
     }
 
-    //public struct ExtensionResult
-    //{
-    //    public sbyte TypeCode { get; private set; }
-    //    public byte[] Data { get; private set; }
+    public struct ExtensionResult
+    {
+        public sbyte TypeCode { get; private set; }
+        public byte[] Data { get; private set; }
 
-    //    public ExtensionResult(sbyte typeCode, byte[] data)
-    //    {
-    //        TypeCode = typeCode;
-    //        Data = data;
-    //    }
-    //}
+        public ExtensionResult(sbyte typeCode, byte[] data)
+        {
+            TypeCode = typeCode;
+            Data = data;
+        }
+    }
 
-    //public struct ExtensionHeader
-    //{
-    //    public sbyte TypeCode { get; private set; }
-    //    public uint Length { get; private set; }
+    public struct ExtensionHeader
+    {
+        public sbyte TypeCode { get; private set; }
+        public uint Length { get; private set; }
 
-    //    public ExtensionHeader(sbyte typeCode, uint length)
-    //    {
-    //        TypeCode = typeCode;
-    //        Length = length;
-    //    }
-    //}
+        public ExtensionHeader(sbyte typeCode, uint length)
+        {
+            TypeCode = typeCode;
+            Length = length;
+        }
+    }
 }
 
 namespace MessagePack.Internal
@@ -3272,6 +3272,8 @@ namespace MessagePack.Internal
 
 namespace MessagePack.Decoders
 {
+    using MessagePackCompat;
+
     internal interface IMapHeaderDecoder
     {
         uint Read(byte[] bytes, int offset, out int readSize);

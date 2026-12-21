@@ -140,7 +140,7 @@ namespace HNSW.Net
             try
             {
                 ReadBytes(buffer.AsSpan(0, length));
-                return MessagePackSerializer.Deserialize<T>(buffer.AsMemory(0, length));
+                return MessagePackSerializer.Deserialize<T>(buffer.AsSpan(0, length));
             }
             finally
             {
